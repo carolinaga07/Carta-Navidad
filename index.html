@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+    <style>
+  body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: #0b3d2e;
+    font-family: Georgia, serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  #editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  input, textarea {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+  }
+
+  textarea {
+    height: 90px;
+    resize: none;
+  }
+
+  #carta {
+    background: #fff8ee;
+    color: #7a1f1f;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    border: 4px double #c0392b;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  #carta h1 {
+    font-size: 26px;
+  }
+
+  #verMensaje {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  #verFirma {
+    font-style: italic;
+    margin-top: 24px;
+  }
+
+  #nieve {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(3px 3px at 20px 30px, #fff, transparent),
+    radial-gradient(4px 4px at 80px 120px, #fff, transparent),
+    radial-gradient(3px 3px at 150px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 200px 150px, #fff, transparent);
+  background-size: 250px 200px;
+  animation: caer 8s linear infinite;
+  }
+
+  @keyframes caer {
+  to { background-position: 0 200px; }
+}
+#carta.verde {
+  color: #1e5e3f;
+  border-color: #1e5e3f;
+}
+
+#carta.dorado {
+  color: #8a6d1d;
+  border-color: #d4a017;
+  background: #fffbe8;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#sobre {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  background: #a93226;
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+#sobre #carta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: calc(100% - 20px);
+  max-width: none;
+  height: 190px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 10px;
+  z-index: 1;
+}
+
+#frente {
+  position: absolute;
+  inset: 0;
+  background: #c0392b;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 2;
+}
+
+#solapa {
+  position: absolute;
+  inset: 0;
+  background: #d94a3a;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  z-index: 3;
+}
+
+#sobre {
+  cursor: pointer;
+  margin-top: 220px;
+}
+
+#solapa {
+  transform-origin: top;
+  transition: transform 0.6s, z-index 0s 0.3s;
+}
+
+#carta {
+  transition: transform 0.8s 0.5s, height 0.8s 0.5s;
+}
+
+#sobre.abierto #solapa {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+#sobre.abierto #carta {
+  transform: translateY(-200px);
+  height: 280px;
+  z-index: 4;
+  overflow: auto;
+
+}
+
+#luces {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+  animation: parpadeo 1.5s ease-in-out infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0.3; }
+}
+
+#carta::before,
+#carta::after {
+  position: absolute;
+  bottom: 6px;
+  font-size: 22px;
+}
+
+#carta::before {
+  content: "🎁";
+  left: 10px;
+}
+
+#carta::after {
+  content: "⭐";
+  right: 10px;
+}
+#aviso {
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+  animation: parpadeo 1.5s ease-in-out infinite;
+}
+
+#sobre.abierto + #aviso {
+  display: none;
+}
+#sello {
+  position: absolute;
+  top: calc(55% - 36px);
+  left: calc(50% - 36px);
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d4a017;
+  border: 3px solid #ba8e54;
+  border-radius: 50%;
+  color: #7a1f1f;
+  font-size: 13px;
+  font-weight: bold;
+  text-align: center;
+  overflow: hidden;
+  z-index: 4;
+  transition: opacity 0.3s;
+}
+
+#sobre.abierto #sello {
+  opacity: 0;
+}
+</style>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Carta Navideña </title>
+    </head>
+    
+    <body>
+        <section id="editor">
+            <input id="nombre" placeholder="Nombre del amigo">
+            <textarea id="mensaje" placeholder="Tu mensaje"></textarea>
+            <input id="firma" placeholder="Tu firma">
+            <select id="tema">
+                <option value="rojo">Rojo clasico</option>
+                <option value="verde">Verde bosque</option>
+                <option value="dorado">Dorado</option>
+            </select>
+            <button id="descargar">Descargar carta</button>
+            <button id="generar">Generar enlace</button>
+            <input id="enlace" readonly placeholder="Aqui aparecera el enlace">
+        </section>
+        <div id="sobre">
+        <section id="carta">
+            <h1>Feliz Navidad,<span id="verNombre">amigo</span></h1>
+            <p id="verMensaje">Tu mensaje aparecera aqui</p>
+            <p id="verFirma">Con Cariño</p>
+        </section>
+        <div id="frente"></div>
+        <div id="solapa"></div>
+        <div id="sello"><span id="verSello">Amigo</span></div>
+        </div>
+        <p id="aviso">Toca el sobre para abrirlo</p>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <script>
+        const nombre = document.getElementById("nombre");
+        const mensaje = document.getElementById("mensaje");
+        const firma = document.getElementById("firma");
+
+        nombre.addEventListener("input", () => {
+            document.getElementById("verNombre").textContent = nombre.value || "amigo";
+        });
+
+        mensaje.addEventListener("input", () => {
+            document.getElementById("verMensaje").textContent = mensaje.value || "Tu mensaje aparecera aqui";
+        });
+
+        firma.addEventListener("input", () =>{
+            document.getElementById("verFirma").textContent = firma.value || "Con Cariño";
+        });
+
+        document.getElementById("tema").addEventListener("change", (e) =>{
+            document.getElementById("carta").className = e.target.value;
+        });
+
+        document.getElementById("descargar").addEventListener("click", () => {
+            html2canvas(document.getElementById("carta")).then((canvas) =>{
+                const enlace = document.createElement("a");
+                enlace.download = "carta-navidad.png";
+                enlace.href = canvas.toDataURL();
+                enlace.click();
+            });
+        });
+
+        function sonido() {
+       const ctx = new AudioContext();
+       const nota = (f, t) => {
+       const o = ctx.createOscillator();
+       const g = ctx.createGain();
+       o.type = "triangle";
+       o.frequency.value = f;
+       o.connect(g);
+       g.connect(ctx.destination);
+       g.gain.setValueAtTime(0.2, ctx.currentTime + t);
+       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.3);
+       o.start(ctx.currentTime + t);
+       o.stop(ctx.currentTime + t + 0.3);
+       };
+       nota(659, 0);
+       nota(659, 0.25);
+       nota(659, 0.5);
+       nota(659, 1);
+       nota(659, 1.25);
+       nota(659, 1.5);
+       nota(659, 2);
+       nota(784, 2.25);
+       nota(523, 2.5);
+      nota(587, 2.75);
+      nota(659, 3);
+}
+
+document.getElementById("sobre").addEventListener("click", () => {
+  const sobre = document.getElementById("sobre");
+  sobre.classList.toggle("abierto");
+  if (sobre.classList.contains("abierto")) sonido();
+});
+
+        document.getElementById("generar").addEventListener("click", () => {
+        const datos = new URLSearchParams({
+        n: nombre.value,
+        m: mensaje.value,
+        f: firma.value,
+        t: document.getElementById("tema").value
+        });
+       const url = location.href.split("?")[0] + "?" + datos.toString();
+       document.getElementById("enlace").value = url;
+       navigator.clipboard.writeText(url);
+       });
+
+       const recibido = new URLSearchParams(location.search);
+
+       if (recibido.has("n")) {
+       document.getElementById("editor").style.display = "none";
+       document.getElementById("verNombre").textContent = recibido.get("n");
+       document.getElementById("verMensaje").textContent = recibido.get("m");
+       document.getElementById("verFirma").textContent = recibido.get("f");
+       document.getElementById("carta").className = recibido.get("t");
+       document.getElementById("verSello").textContent = recibido.get("n");
+       }
+
+       nombre.addEventListener("input", () => {
+       document.getElementById("verSello").textContent = nombre.value || "Amigo";
+       });
+        </script>
+    </body>
+    <div id="nieve"></div>
+    <div id="luces">🎄✨🎁✨🎄✨🎁✨🎄✨🎁✨🎄</div>
+</html>
